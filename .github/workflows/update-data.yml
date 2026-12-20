@@ -39,12 +39,12 @@ jobs:
 
       - name: Commit changes
         run: |
-          if [ -z "$(git status --porcelain picture/manifest.json data/stats.json)" ]; then
+          if [ -z "$(git status --porcelain picture/manifest.json data/stats.json data/contributions.json)" ]; then
             echo "数据无变化，跳过提交"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add picture/manifest.json data/stats.json
+          git add picture/manifest.json data/stats.json data/contributions.json
           git commit -m "chore: refresh site data"
           git push
