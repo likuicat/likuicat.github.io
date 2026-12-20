@@ -1,0 +1,19 @@
+{
+  "image": "auto",
+  "overlay": {
+    "color": "#1e2a4a",
+    "opacity": 0.2
+  },
+  "photo": {
+    "opacity": 1,
+    "blur": 0,
+    "brightness": 1,
+    "saturation": 1,
+    "scale": 1,
+    "position": "50% 35%"
+  },
+  "text": {
+    "cardOpacity": 0.72,
+    "cardBlur": 16
+  }
+}
