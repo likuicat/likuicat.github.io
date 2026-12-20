@@ -12,8 +12,7 @@
     "scale": 1,
     "position": "50% 35%"
   },
-  "text": {
-    "cardOpacity": 0.72,
-    "cardBlur": 16
+  "veil": {
+    "opacity": 0.96
   }
 }
