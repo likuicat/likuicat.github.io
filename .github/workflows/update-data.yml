@@ -1,0 +1,50 @@
+name: Update Site Data
+
+on:
+  schedule:
+    # 每天 UTC 0 点（北京时间 8 点）刷新一次
+    - cron: "0 0 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "picture/**"
+      - "tools/update-data.mjs"
+      - ".github/workflows/update-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Update manifest and stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/update-data.mjs
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain picture/manifest.json data/stats.json)" ]; then
+            echo "数据无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add picture/manifest.json data/stats.json
+          git commit -m "chore: refresh site data"
+          git push
