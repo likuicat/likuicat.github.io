@@ -5,102 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>likuicat · 利库伊卡特 — 探索一些世界的美好</title>
   <meta name="description" content="likuicat（利库伊卡特）的个人主页 — AI Agent 开发者 · Python / FastAPI / LangGraph · Java 后端 · React / Ant Design">
-  <meta name="theme-color" content="#eaf1ff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='34' font-weight='800' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#fff9ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23fff9ea'/%3E%3Crect x='9' y='9' width='46' height='46' rx='4' fill='%23fffdf6' stroke='%23c8402a' stroke-width='3.5'/%3E%3Ctext x='32' y='44' font-family='Songti SC,SimSun,serif' font-size='32' font-weight='700' fill='%23c8402a' text-anchor='middle'%3E%E5%88%A9%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="./picture/%E5%9B%BE%E7%89%871.png">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-  <!-- 全屏背景层：图片 / 遮罩 / 渐晕，参数由 picture/config.json 控制 -->
+  <!-- 全屏固定背景层：图片 / 遮罩 / 渐晕，参数由 picture/config.json 控制 -->
   <div class="bg" id="bg" aria-hidden="true"></div>
   <div class="bg-tint" id="bgTint" aria-hidden="true"></div>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="glass-pill brand" href="./"><span class="spark">✦</span> LIKUICAT</a>
-    <div class="glass-pill status"><span class="dot"></span> GITHUB PROFILE</div>
-  </header>
+  <main>
+    <!-- 第一屏：全屏插画 + 右侧纸色文字 -->
+    <section class="hero" aria-label="个人介绍">
+      <div class="veil" aria-hidden="true"></div>
 
-  <main class="stage">
-    <!-- 主卡片 -->
-    <section class="card" aria-label="个人介绍">
-      <div class="head">
-        <div class="avatar-ring">
-          <img class="avatar" src="https://github.com/likuicat.png?size=240" alt="likuicat 的头像" width="104" height="104" loading="eager">
+      <a class="brand" href="./" aria-label="likuicat 主页">
+        <span class="seal" aria-hidden="true">利</span>
+        <span class="brand-name">likuicat</span>
+      </a>
+
+      <aside class="hero-side" aria-hidden="true">
+        <span class="hero-side-main">探索一些世界的美好</span>
+        <span class="hero-side-line"></span>
+        <span class="hero-side-sub">LIKUICAT · GITHUB PAGES</span>
+      </aside>
+
+      <div class="hero-content">
+        <h1 class="name">likuicat</h1>
+        <p class="subtitle">利库伊卡特 · 探索一些世界的美好</p>
+        <div class="rule" aria-hidden="true"></div>
+
+        <ol class="roles" aria-label="身份关键词">
+          <li><span class="role-no">01</span><span class="role-text">AI Agent 开发者</span></li>
+          <li><span class="role-no">02</span><span class="role-text">Python · FastAPI · LangGraph</span></li>
+          <li><span class="role-no">03</span><span class="role-text">Java 后端</span></li>
+          <li><span class="role-no">04</span><span class="role-text">React · Ant Design</span></li>
+        </ol>
+
+        <p class="stack" aria-label="技术栈">
+          <span class="stack-label">技术栈</span>
+          <span class="stack-item">Python</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">FastAPI</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">LangGraph</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">Java</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">React</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">Ant Design</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">Vite</span><span class="stack-sep" aria-hidden="true">/</span>
+          <span class="stack-item">Git</span>
+        </p>
+
+        <div class="stats" aria-label="GitHub 数据">
+          <div class="stat"><div class="num" id="statStars">—</div><div class="lbl">Stars</div></div>
+          <div class="stat"><div class="num" id="statCommits">—</div><div class="lbl">Commits</div></div>
+          <div class="stat"><div class="num" id="statContrib">—</div><div class="lbl">近一年贡献</div></div>
+          <div class="stat"><div class="num" id="statStreak">—</div><div class="lbl">连续天数</div></div>
         </div>
-        <div class="who">
-          <h1 class="name">likuicat</h1>
-          <p class="subline">
-            <span class="cn">利库伊卡特</span>
-            <span class="sep" aria-hidden="true"></span>
-            <span class="tagline">探索一些世界的美好</span>
-          </p>
+
+        <div class="actions">
+          <a class="btn-github" href="https://github.com/likuicat" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="link-repo" href="https://github.com/likuicat?tab=repositories" target="_blank" rel="noopener">仓库 ↗</a>
         </div>
+
+        <p class="updated" id="updatedAt">数据更新于 —</p>
       </div>
 
-      <div class="roles" aria-label="身份关键词">
-        <div class="roles-row">
-          <span class="pill role tone-lav"><i></i>AI Agent 开发者</span>
-          <span class="pill role tone-sky"><i></i>Python · FastAPI · LangGraph</span>
-        </div>
-        <div class="roles-row">
-          <span class="pill role tone-amber"><i></i>Java 后端</span>
-          <span class="pill role tone-pink"><i></i>React · Ant Design</span>
-        </div>
-      </div>
-
-      <div class="stack" aria-label="技术栈">
-        <span class="stack-label">技术栈</span>
-        <span class="pill stack-pill tone-lav"><i></i>Python</span>
-        <span class="pill stack-pill tone-sky"><i></i>FastAPI</span>
-        <span class="pill stack-pill tone-violet"><i></i>LangGraph</span>
-        <span class="pill stack-pill tone-amber"><i></i>Java</span>
-        <span class="pill stack-pill tone-sky"><i></i>React</span>
-        <span class="pill stack-pill tone-pink"><i></i>Ant Design</span>
-        <span class="pill stack-pill tone-violet"><i></i>Vite</span>
-        <span class="pill stack-pill tone-pink"><i></i>Git</span>
-      </div>
-
-      <div class="divider" aria-hidden="true"></div>
-
-      <div class="stats" aria-label="GitHub 数据">
-        <div class="stat"><div class="num tone-text-amber" id="statStars">—</div><div class="lbl">Stars</div></div>
-        <div class="stat"><div class="num tone-text-lav" id="statCommits">—</div><div class="lbl">Commits</div></div>
-        <div class="stat"><div class="num tone-text-sky" id="statContrib">—</div><div class="lbl">近一年贡献</div></div>
-        <div class="stat"><div class="num tone-text-pink" id="statStreak">—</div><div class="lbl">当前连续（天）</div></div>
-      </div>
-
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/likuicat" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub 主页 <span class="arrow">↗</span>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/likuicat?tab=repositories" target="_blank" rel="noopener">我的仓库 <span class="arrow">↗</span></a>
-      </div>
-
-      <div class="foot">
-        <span id="updatedAt">数据每日自动刷新</span>
-        <span class="motto">探索一些世界的美好 ✦</span>
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL ↓</span>
+        <span class="scroll-line"></span>
       </div>
     </section>
 
-    <!-- 右侧漂浮装饰卡（宽屏显示） -->
-    <aside class="floaters" aria-hidden="true">
-      <div class="float-card f1"><i style="background:#38bdf8"></i>FastAPI</div>
-      <div class="float-card f2"><i style="background:#7c6cf6"></i>LangGraph</div>
-      <div class="float-card f3"><i style="background:#f472b6"></i>React</div>
-      <div class="float-card f4"><i style="background:#fbbf24"></i>Java</div>
-      <span class="twinkle t1">✦</span>
-      <span class="twinkle t2">✦</span>
-      <span class="twinkle t3">✦</span>
-    </aside>
+    <!-- 第二屏：贡献贪吃蛇 -->
+    <section class="snake-section" id="snake" aria-labelledby="snakeTitle">
+      <div class="snake-inner">
+        <header class="snake-head">
+          <p class="kicker">02 — 贡献记录</p>
+          <h2 id="snakeTitle">贡献贪吃蛇</h2>
+          <p class="snake-desc">过去一年的贡献，会被这条小蛇一格一格吃掉。</p>
+          <p class="snake-meta" id="snakeMeta">近一年 — 次贡献 · 连续 — 天 · 更新于 —</p>
+        </header>
+
+        <div class="board-card">
+          <div class="board-bar">
+            <span class="board-fig">FIG. 02</span>
+          </div>
+          <div class="board-canvas">
+            <canvas id="snakeCanvas" role="img" aria-label="近一年贡献热力图与自动游走的贪吃蛇动画">近一年贡献热力图与自动游走的贪吃蛇动画</canvas>
+          </div>
+          <div class="board-foot">
+            <div class="legend" aria-label="图例：贡献从少到多">
+              <span class="legend-text">少</span>
+              <i class="legend-sq lv0"></i>
+              <i class="legend-sq lv1"></i>
+              <i class="legend-sq lv2"></i>
+              <i class="legend-sq lv3"></i>
+              <i class="legend-sq lv4"></i>
+              <span class="legend-text">多</span>
+            </div>
+            <button class="snake-toggle" id="snakeToggle" type="button">暂停</button>
+          </div>
+        </div>
+
+        <footer class="site-footer">© <span id="year">2026</span> likuicat</footer>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">© <span id="year">2026</span> likuicat · 探索一些世界的美好</footer>
-
-  <noscript>
-    <style>.stats .num { color: #6d5df0; }</style>
-  </noscript>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>
